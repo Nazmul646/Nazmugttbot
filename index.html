@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <title>Gigapub Ads</title>
+  <script src="https://ad.gigapub.tech/script?id=2537"></script>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f9;
+      text-align: center;
+      padding: 20px;
+    }
+    h2 { margin-bottom: 20px; }
+    .btn-container {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      margin-bottom: 20px;
+    }
+    button {
+      padding: 12px 25px;
+      font-size: 16px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+    button:hover {
+      transform: scale(1.05);
+      box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+    }
+    .normal { background: #3498db; color: white; }
+    .reward { background: #27ae60; color: white; }
+    .auto   { background: #e67e22; color: white; }
+  </style>
+</head>
+<body>
+  <h2>📢 Gigapub Ads</h2>
+  <div class="btn-container">
+    <button class="normal" onclick="showNormalAd()">Normal Ad</button>
+    <button class="reward" onclick="showRewardAd()">Reward Ad</button>
+    <button class="auto" onclick="toggleAutoAd()" id="autoBtn">Start Auto Ad</button>
+  </div>
+
+  <script>
+    let autoAdInterval = null;
+
+    function showNormalAd() {
+      console.log("Normal Ad চলছে...");
+      window.showGiga()
+        .then(() => console.log("Normal Ad দেখানো হলো ✅"))
+        .catch(e => console.error("Error (Normal):", e));
+    }
+
+    function showRewardAd() {
+      console.log("Reward Ad চলছে...");
+      window.showGiga()
+        .then(() => {
+          console.log("Reward Ad সফল ✅");
+          alert("🎉 আপনি রিওয়ার্ড পেলেন!");
+          // এখানে আপনার রিওয়ার্ড লজিক দিন (যেমন: কয়েন যোগ করা, আনলক ইত্যাদি)
+        })
+        .catch(e => console.error("Error (Reward):", e));
+    }
+
+    function startAutoAd() {
+      console.log("Auto Ad শুরু হলো...");
+      showNormalAd();
+      autoAdInterval = setInterval(showNormalAd, 1000); // প্রতি ১ সেকেন্ড পর আবার ad
+      document.getElementById("autoBtn").innerText = "Stop Auto Ad";
+    }
+
+    function stopAutoAd() {
+      console.log("Auto Ad বন্ধ হলো...");
+      clearInterval(autoAdInterval);
+      autoAdInterval = null;
+      document.getElementById("autoBtn").innerText = "Start Auto Ad";
+    }
+
+    function toggleAutoAd() {
+      if (autoAdInterval) {
+        stopAutoAd();
+      } else {
+        startAutoAd();
+      }
+    }
+  </script>
+</body>
+</html>
